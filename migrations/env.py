@@ -26,8 +26,11 @@ def get_engine():
 
 def get_engine_url():
     try:
-        return get_engine().url.render_as_string(hide_password=False).replace(
-            '%', '%%')
+        return (
+            get_engine()
+            .url.render_as_string(hide_password=False)
+            .replace('%', '%%')
+        )
     except AttributeError:
         return str(get_engine().url).replace('%', '%%')
 
@@ -79,7 +82,6 @@ def run_migrations_online():
     and associate a connection with the context.
 
     """
-
     # this callback is used to prevent an auto-migration from being generated
     # when there are no changes to the schema
     # reference: http://alembic.zzzcomputing.com/en/latest/cookbook.html
@@ -98,9 +100,7 @@ def run_migrations_online():
 
     with connectable.connect() as connection:
         context.configure(
-            connection=connection,
-            target_metadata=get_metadata(),
-            **conf_args
+            connection=connection, target_metadata=get_metadata(), **conf_args
         )
 
         with context.begin_transaction():
